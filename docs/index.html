@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Project Sentinel</title>
+    <meta name="description" content="AI-assisted vision — real-time object detection, color sensing, and finger paint. Runs entirely in your browser." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/app.css" />
+  </head>
+  <body>
+
+    <div id="loading">
+      <div class="spinner"></div>
+      <p id="loading-msg">Loading TensorFlow.js…</p>
+    </div>
+
+    <div id="app" hidden>
+
+      <div id="camera-wrap">
+        <video id="video" autoplay playsinline muted></video>
+        <canvas id="overlay"></canvas>
+        <div id="camera-frame" aria-hidden="true"></div>
+
+        <!-- Thickness slider — visible in Draw mode only -->
+        <div id="thickness-bar" hidden aria-label="Brush thickness">
+          <div id="thickness-preview"></div>
+          <div id="thickness-track">
+            <div id="thickness-thumb"></div>
+          </div>
+          <span id="thickness-label">5px</span>
+        </div>
+      </div>
+
+      <div id="hud-tl">
+        <div id="mode-badge" data-mode="sentinel">SENTINEL</div>
+      </div>
+
+      <div id="hud-tr">
+        <span id="color-swatch"></span>
+        <span id="color-label">—</span>
+      </div>
+
+      <div id="alert-bar" role="alert" aria-live="assertive"></div>
+
+      <div id="desc-panel" hidden>
+        <button id="desc-close" aria-label="Close description">✕</button>
+        <pre id="desc-text"></pre>
+      </div>
+
+      <nav id="controls" aria-label="Mode controls">
+        <button class="mode-btn active" data-mode="sentinel"><span class="k">1</span> Sentinel</button>
+        <button class="mode-btn" data-mode="draw"><span class="k">2</span> Draw</button>
+        <button class="mode-btn" data-mode="describe"><span class="k">3</span> Describe</button>
+        <div class="sep"></div>
+        <button id="action-btn"><span class="k">V</span> <span id="action-lbl">Describe now</span></button>
+        <button id="clear-btn"><span class="k">X</span> Clear</button>
+        <button id="voice-btn" class="active"><span class="k">D</span> <span id="voice-lbl">Voice on</span></button>
+        <button id="stop-btn"><span class="k">S</span> Stop voice</button>
+      </nav>
+
+    </div>
+
+    <!--
+      TensorFlow.js + COCO-SSD loaded as regular scripts so they define
+      globals (tf, cocoSsd) before the ES module below runs.
+    -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js"></script>
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>
