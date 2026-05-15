@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Project Sentinel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/app.css" />
+  </head>
+  <body>
+    <!-- Loading screen -->
+    <div id="loading">
+      <div class="spinner"></div>
+      <p id="loading-msg">Starting camera…</p>
+    </div>
+
+    <div id="app" hidden>
+
+      <!-- ── Camera area ───────────────────────────────────────────────────── -->
+      <div id="camera-wrap">
+        <!-- Live feed -->
+        <video id="video" autoplay playsinline muted></video>
+
+        <!-- Detection / ink canvas -->
+        <canvas id="overlay"></canvas>
+
+        <!-- White corner-bracket frame -->
+        <div id="camera-frame" aria-hidden="true"></div>
+
+        <!-- Thickness slider — visible in Draw mode only -->
+        <div id="thickness-bar" hidden aria-label="Brush thickness">
+          <div id="thickness-preview"></div>
+          <div id="thickness-track">
+            <div id="thickness-thumb"></div>
+          </div>
+          <span id="thickness-label">5px</span>
+        </div>
+      </div>
+
+      <!-- ── HUD overlays (positioned relative to viewport) ───────────────── -->
+
+      <!-- Top-left: mode + connection dot -->
+      <div id="hud-tl">
+        <div id="mode-badge" data-mode="sentinel">SENTINEL</div>
+        <div id="ws-dot" title="Server connection"></div>
+      </div>
+
+      <!-- Top-right: center color -->
+      <div id="hud-tr">
+        <span id="color-swatch"></span>
+        <span id="color-label">—</span>
+      </div>
+
+      <!-- Alert bar -->
+      <div id="alert-bar" role="alert" aria-live="assertive"></div>
+
+      <!-- Description panel -->
+      <div id="desc-panel" hidden>
+        <button id="desc-close" aria-label="Close description">✕</button>
+        <pre id="desc-text"></pre>
+      </div>
+
+      <!-- Bottom controls -->
+      <nav id="controls" aria-label="Mode controls">
+        <button class="mode-btn active" data-mode="sentinel">
+          <span class="k">1</span> Sentinel
+        </button>
+        <button class="mode-btn" data-mode="draw">
+          <span class="k">2</span> Draw
+        </button>
+        <button class="mode-btn" data-mode="describe">
+          <span class="k">3</span> Describe
+        </button>
+        <div class="sep"></div>
+        <button id="action-btn">
+          <span class="k">V</span> <span id="action-lbl">Describe now</span>
+        </button>
+        <button id="clear-btn">
+          <span class="k">X</span> Clear
+        </button>
+        <button id="voice-btn" class="active">
+          <span class="k">D</span> <span id="voice-lbl">Voice on</span>
+        </button>
+        <button id="stop-btn">
+          <span class="k">S</span> Stop voice
+        </button>
+      </nav>
+
+    </div>
+
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,10 @@
+# Keep the repo small; add your own rules as needed
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# Large model files — download automatically on first run
+*.pt
+*.task
